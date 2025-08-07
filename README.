@@ -1,0 +1,67 @@
+# Two-Tier Flask App with Docker 🐳
+
+A production-ready Flask application deployed using Docker in a two-tier architecture with MySQL as the backend.
+
+## 🚀 Features
+
+- Flask web application (Python)
+- MySQL database (persistent volume)
+- Dockerized using `Dockerfile` and `docker-compose.yml`
+- Multi-stage Docker build support
+- Clean project structure and best practices followed
+
+## 🧱 Tech Stack
+
+- Python 3
+- Flask
+- MySQL
+- Docker
+- Docker Compose
+
+## 📁 Project Structure
+
+.
+├── app.py # Main Flask application
+├── templates/ # HTML templates for Flask
+├── requirements.txt # Python dependencies
+├── Dockerfile # Build flask app image
+├── Dockerfile-multistage # Optional: multi-stage build
+├── docker-compose.yml # Orchestrates Flask + MySQL
+├── mysql-data/ # MySQL volume (bind-mounted)
+├── message.sql # DB schema/init script
+├── Makefile # Optional automation (build/run)
+├── Jenkinsfile # Optional: Jenkins CI pipeline
+├── README.md # Project documentation
+└── eks-manifests/ k8s/ # (Optional) Kubernetes deployment files
+
+bash
+Copy code
+
+## 🧪 How to Run
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/your-username/two-tier-flask-app.git
+cd two-tier-flask-app
+2. Build and start containers
+bash
+Copy code
+docker-compose up --build
+3. Visit the app
+Navigate to http://localhost:5000
+
+🗃️ Database
+MySQL runs in a container with a persistent volume
+
+Initial data and tables are defined in message.sql
+
+📦 Build with Multi-Stage Dockerfile (optional)
+bash
+Copy code
+docker build -f Dockerfile-multistage -t flask-app:prod .
+📌 Note
+You can extend this setup by:
+Adding Jenkins or GitHub Actions for CI/CD
+Pushing Docker images to DockerHub
+Deploying to AWS (ECS, EKS, or EC2)
+
